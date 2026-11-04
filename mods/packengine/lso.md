@@ -1,6 +1,7 @@
 # Legendary Survival Overhaul
 
 [Back to PackEngine](../packengine.md)
+{: .back}
 
 PackEngine can add thirst and heal individual limbs through Legendary Survival Overhaul (LSO) when
 it's installed. It calls LSO's public API through reflection, so PackEngine doesn't depend on LSO at

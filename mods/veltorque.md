@@ -1,6 +1,7 @@
 # Veltorque
 
 [Back to all mods](../index.md)
+{: .back}
 
 ## Overview
 

@@ -1,6 +1,7 @@
 # Planes
 
 [Back to Vehicles](vehicles.md)
+{: .back}
 
 A plane is an engine, wings and control surfaces on a body. `PlaneSettings` describes it and `PhysicsPlane` flies it. Thrust, lift and drag are real forces. The control surfaces and the tail's pull back into the airflow act on the spin, and fade with airspeed, so a plane too slow to fly cannot be steered and a stalled one drops its nose.
 

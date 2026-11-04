@@ -1,6 +1,7 @@
 # Solids API
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 `com.raiiiden.zarith.api.ZarithSolid` is for anything that moves and should behave like blocks: entities stand on it, arrows stick in it, explosions are blocked by it, rain stops on it. Block groups implement it, and so do Felled's fallen trees. Implement it yourself when you have a moving object that is not a block group, such as an entity with its own model and a few collision boxes.
 

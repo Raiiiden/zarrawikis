@@ -1,6 +1,7 @@
 # Limits and troubleshooting
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 ## Hard limits
 

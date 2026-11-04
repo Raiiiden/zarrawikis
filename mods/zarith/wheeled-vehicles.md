@@ -1,6 +1,7 @@
 # Cars and motorcycles
 
 [Back to Vehicles](vehicles.md)
+{: .back}
 
 Wheeled vehicles use Jolt's own vehicle constraint: cast wheels with suspension, an engine with a torque curve, a gearbox, differentials and tyre friction curves. The wheels are not bodies. Each step Jolt casts a cylinder down from each wheel's mount to find the ground, so wheels never snag on block edges.
 

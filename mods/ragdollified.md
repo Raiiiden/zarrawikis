@@ -1,6 +1,7 @@
 # Ragdollified
 
 [Back to all mods](../index.md)
+{: .back}
 
 ## Overview
 

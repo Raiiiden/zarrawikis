@@ -1,6 +1,7 @@
 # Block groups
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 A block group is an entity holding any number of blocks that move together as one rigid body. One physics block, a rope link, a felled tree, an assembled house and a car are all block groups. The base class is `com.raiiiden.zarith.group.BlockGroupEntity`.
 

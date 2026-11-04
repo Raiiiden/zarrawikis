@@ -1,6 +1,7 @@
 # Networking and client
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 ## The channel
 

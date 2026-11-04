@@ -1,6 +1,7 @@
 # Testing
 
 [Back to Lambent](../lambent.md)
+{: .back}
 
 Lambent's tests run inside a real game client, because what they check is what ends up on screen.
 Every jar includes the self-test, but it does nothing unless the game is started with

@@ -1,6 +1,7 @@
 # Armor
 
 [Back to PackEngine](../packengine.md)
+{: .back}
 
 Each file in a pack's `armor/` folder, next to `items/`, is one wearable piece. PackEngine draws it
 with its own renderer from a Blockbench or GeckoLib format `.geo.json` model. GeckoLib doesn't need to

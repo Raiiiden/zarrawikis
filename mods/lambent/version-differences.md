@@ -1,6 +1,7 @@
 # Version differences
 
 [Back to Lambent](../lambent.md)
+{: .back}
 
 The API (`LambentClient`, `LightSource`, `LightFrame`, the light records) works the same way on every
 version. What differs is how Lambent hooks into each version's renderer, and a few helpers that only

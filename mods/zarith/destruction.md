@@ -1,6 +1,7 @@
 # Destruction
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 Groups that bear load come apart the way buildings do. A wall with its base blown out drops what it held up, a balcony with its supports mined away falls, a floor that falls onto another breaks it. This page explains how that works and how to tune it.
 

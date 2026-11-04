@@ -1,6 +1,7 @@
 # Vehicles
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 Any block group can be made drivable by giving it a `com.raiiiden.zarith.group.GroupVehicle`. The vehicle holds a seat, settings for whatever moves it, and the controllers that turn the driver's keys into forces on the group's body.
 

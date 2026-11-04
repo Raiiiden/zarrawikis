@@ -1,6 +1,7 @@
 # Java API
 
 [Back to PackEngine](../packengine.md)
+{: .back}
 
 Everything on this page is for mods that build on PackEngine. Register things from your mod
 constructor. PackEngine reads packs only after every mod has been constructed, so load order doesn't

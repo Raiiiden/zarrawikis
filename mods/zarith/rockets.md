@@ -1,6 +1,7 @@
 # Rockets
 
 [Back to Vehicles](vehicles.md)
+{: .back}
 
 A rocket is an engine, a fuel tank, steering and fins on a body that stands on its tail. `RocketSettings` describes it and `PhysicsRocket` flies it.
 

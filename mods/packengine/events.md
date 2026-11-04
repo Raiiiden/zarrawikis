@@ -1,6 +1,7 @@
 # Events
 
 [Back to PackEngine](../packengine.md)
+{: .back}
 
 ## The event timeline
 

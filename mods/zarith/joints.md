@@ -1,6 +1,7 @@
 # Joints
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 A joint holds two bodies together, or pins one body to a point in the world. Zarith builds them on Jolt's constraints. In the sandbox the [link tool](commands.md#link-tool) makes them by clicking; from code you make them through `JointSettings`.
 

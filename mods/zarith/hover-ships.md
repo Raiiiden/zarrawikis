@@ -1,6 +1,7 @@
 # Hover ships
 
 [Back to Vehicles](vehicles.md)
+{: .back}
 
 A hover ship is a sci-fi drive. While powered it cancels gravity outright, so it floats wherever it is, and it pushes the body toward whatever velocity the pilot asks for. `HoverSettings` describes it and `PhysicsHover` runs it.
 

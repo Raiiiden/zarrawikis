@@ -173,54 +173,125 @@ blockquote > :last-child { margin-bottom: 0; }
 
 img { max-width: 100%; }
 
-/* The "Back to ..." line at the top of subpages */
-h1 + p > a:only-child {
-  display: inline-block;
-  font-size: 0.9rem;
-  text-decoration: none;
-  color: var(--text-dim);
-}
-
-h1 + p > a:only-child::before { content: "\2190  "; }
-h1 + p > a:only-child:hover { color: var(--link-hover); }
-
-/* Home page mod list as cards */
-.home .content > ul {
-  list-style: none;
-  padding: 0;
+/* Back button: the tagged "Back to ..." line, moved above the page title */
+.content {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.home .content > ul > li { margin: 0; }
+.content > p.back { order: -1; margin: 0 0 20px; }
 
-.home .content > ul > li > a {
-  display: block;
-  padding: 18px 20px;
-  background: var(--bg-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--heading);
-  font-weight: 600;
+p.back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px 7px 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
   text-decoration: none;
-  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
-.home .content > ul > li > a::after {
-  content: "\2192";
-  float: right;
+p.back a::before {
+  content: "\2190";
+  font-size: 1.05em;
+  transition: transform 0.15s;
+}
+
+p.back a:hover { color: var(--link-hover); border-color: var(--accent); background: #181a1e; }
+p.back a:hover::before { transform: translateX(-3px); }
+
+/* Home page */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 8px 0 36px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero img {
+  flex: none;
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+}
+
+.hero h1 { margin: 0 0 6px; padding: 0; border: 0; font-size: 2.4rem; letter-spacing: -0.01em; }
+.hero p { margin: 0; color: var(--text-dim); font-size: 1.05rem; }
+
+.section-label {
+  margin: 36px 0 14px;
+  padding: 0;
+  border: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--text-dim);
-  transition: transform 0.15s, color 0.15s;
 }
 
-.home .content > ul > li > a:hover {
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.mod-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 22px 20px;
+  background: linear-gradient(180deg, #15171b 0%, #111316 100%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.mod-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.mod-card:hover {
+  color: var(--text);
   border-color: var(--border-strong);
-  background: #181a1e;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
-.home .content > ul > li > a:hover::after { color: var(--heading); transform: translateX(3px); }
+.mod-card:hover::before { opacity: 1; }
+
+.mod-name { font-size: 1.15rem; font-weight: 700; color: var(--heading); }
+.mod-desc { font-size: 0.92rem; line-height: 1.55; color: var(--text-dim); flex: 1; }
+
+.mod-go {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--link);
+}
+
+.mod-go::after { content: " \2192"; display: inline-block; transition: transform 0.2s; }
+.mod-card:hover .mod-go { color: var(--link-hover); }
+.mod-card:hover .mod-go::after { transform: translateX(4px); }
+
+.mod-card.soon { opacity: 0.6; }
+.mod-card.soon:hover { opacity: 0.85; }
 
 /* Code */
 
@@ -328,4 +399,8 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.035); }
   h1 { font-size: 1.7rem; }
   h2 { font-size: 1.3rem; }
   .site-footer { padding: 20px 16px; }
+  .hero { gap: 18px; padding-bottom: 28px; }
+  .hero img { width: 64px; height: 64px; border-radius: 14px; }
+  .hero h1 { font-size: 1.8rem; }
+  .hero p { font-size: 0.95rem; }
 }

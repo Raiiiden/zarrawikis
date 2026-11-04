@@ -1,6 +1,7 @@
 # Boats
 
 [Back to Vehicles](vehicles.md)
+{: .back}
 
 A boat is a propeller, a rudder and a keel acting on a body that floats. `BoatSettings` describes them and `PhysicsBoat` applies them. Jolt knows nothing about any of it.
 

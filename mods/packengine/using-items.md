@@ -1,6 +1,7 @@
 # Using items
 
 [Back to PackEngine](../packengine.md)
+{: .back}
 
 ## Charges
 

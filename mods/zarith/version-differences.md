@@ -1,6 +1,7 @@
 # Version differences
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 `core` is the same on every version. The `common` code is a separate copy per Minecraft version, and the copies differ only where Minecraft changed. Behaviour is meant to be identical everywhere. This page lists the differences that matter when you use the API, write a group subclass, or carry a change across all five copies.
 

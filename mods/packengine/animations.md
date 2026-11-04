@@ -1,6 +1,7 @@
 # Animations and sounds
 
 [Back to PackEngine](../packengine.md)
+{: .back}
 
 ## Clip fields
 

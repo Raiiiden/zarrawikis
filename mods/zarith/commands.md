@@ -1,6 +1,7 @@
 # Commands
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 Everything lives under `/zarith` and needs permission level 2 (operators, or cheats on in single player). The commands are a sandbox for testing physics and a set of worked examples for the API: each one is a few lines in `ZarithCommands` and `Contraptions`.
 

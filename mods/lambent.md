@@ -1,5 +1,8 @@
 # Lambent
 
+[Back to all mods](../index.md)
+{: .back}
+
 Lambent is the lighting library behind my mods. It draws real light over Minecraft's finished frame:
 beams with shadow maps, haze and dust in the air, point lights that stay inside the room they burn in,
 glare and lens bloom. Like Veil, it is a library. It lights nothing on its own; mods hand it their

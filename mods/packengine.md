@@ -1,5 +1,8 @@
 # PackEngine
 
+[Back to all mods](../index.md)
+{: .back}
+
 PackEngine lets you add animated first-person items and wearable 3D armor to Minecraft with JSON
 files instead of Java. You describe an item's model, texture and animations, what it costs to use,
 and what happens at each point of its use animation. PackEngine draws it, plays it and runs the

@@ -1,6 +1,7 @@
 # Settings and performance
 
 [Back to Lambent](../lambent.md)
+{: .back}
 
 ## The settings file
 

@@ -1,3 +1,19 @@
 title: Raiiiden's Mod Wikis
 description: Documentation for my Minecraft mods
 theme: jekyll-theme-cayman
+logo: /assets/img/zarra.png
+
+# Link previews (Discord, Twitter, etc.) show the logo as a thumbnail
+twitter:
+  card: summary
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image:
+        path: /assets/img/zarra.png
+        width: 512
+        height: 512
+        alt: Zarra logo

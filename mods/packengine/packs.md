@@ -1,6 +1,7 @@
 # Packs
 
 [Back to PackEngine](../packengine.md)
+{: .back}
 
 ## Layout
 

@@ -1,6 +1,7 @@
 # Physics core
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 Everything on this page lives in `core` (packages `com.raiiiden.zarith.core.jolt` and `com.raiiiden.zarith.core.physics`). None of it imports Minecraft, so it is identical on every version. Most mods never use it directly; block groups and vehicles drive it for you. Use it when you need a body that is not made of blocks, or when you write your own entity around a body.
 

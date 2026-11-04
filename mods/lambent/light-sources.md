@@ -1,6 +1,7 @@
 # Light sources
 
 [Back to Lambent](../lambent.md)
+{: .back}
 
 A light source is anything that lights the level. Lambent asks every source for its lights once a
 frame, before it draws anything, and the source hands them over through the `LightFrame` it is given.

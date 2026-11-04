@@ -1,6 +1,7 @@
 # Architecture
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 ## Layers
 

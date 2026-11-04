@@ -1,6 +1,7 @@
 # Lights reference
 
 [Back to Lambent](../lambent.md)
+{: .back}
 
 Every type here is in `com.raiiiden.lambent.api`. All positions are camera-relative, and all colors are
 linear RGB that already include the light's brightness (see the

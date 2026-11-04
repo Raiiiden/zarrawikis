@@ -1,6 +1,7 @@
 # World interaction
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 This page covers how block groups deal with the world around them: entities, water and lava, fire, tools, explosions, arrows, weather and light. Everything here works for every `BlockGroupEntity`, and the hooks named along the way are listed on the [Block groups](block-groups.md#hooks) page.
 

@@ -1,6 +1,7 @@
 # Rendering
 
 [Back to Lambent](../lambent.md)
+{: .back}
 
 This page explains what Lambent does in a frame. You need it to work on Lambent itself, to draw
 something in step with its lights, or to work out why a light looks wrong.

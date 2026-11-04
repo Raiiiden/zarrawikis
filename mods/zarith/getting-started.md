@@ -1,6 +1,7 @@
 # Getting started
 
 [Back to Zarith](../zarith.md)
+{: .back}
 
 ## Installing for players
 

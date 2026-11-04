@@ -1,5 +1,8 @@
 # Zarith
 
+[Back to all mods](../index.md)
+{: .back}
+
 Zarith is the physics library behind my mods. It runs the [Jolt Physics](https://github.com/jrouwe/JoltPhysics) engine inside Minecraft through Stephen Gold's [jolt-jni](https://github.com/stephengold/jolt-jni) bindings, and builds a set of Minecraft features on top of it: blocks that move as rigid bodies, whole builds that fall and break apart, ropes and hinges, and drivable vehicles.
 
 Forge and NeoForge refuse to start when two mods export the same Java packages. Zarith now owns the only copy of jolt-jni in a game and loads its native library once for every mod that needs it.

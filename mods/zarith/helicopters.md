@@ -1,6 +1,7 @@
 # Helicopters
 
 [Back to Vehicles](vehicles.md)
+{: .back}
 
 A helicopter is a rotor and tail rotor on a body. `HelicopterSettings` describes it and `PhysicsHelicopter` flies it.
 

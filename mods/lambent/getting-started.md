@@ -1,6 +1,7 @@
 # Getting started
 
 [Back to Lambent](../lambent.md)
+{: .back}
 
 ## Installing for players
 
