@@ -18,7 +18,15 @@ When a group is solid to entities (`wantsSolid()` returns `true`), every entity 
 
 ### Being carried
 
-Entities standing on a moving group move with the point under their feet, including its rotation, so you can stand on a turning platform. Non player entities are carried on the server. The local player is carried on its own client, because vanilla lets each client move its own player; the server never moves players.
+Entities standing on a moving group move with the point under their feet, including its rotation, so you can stand on a turning platform. Non player entities are carried on the server. The local player is carried on its own client, because vanilla lets each client move its own player; the server never moves players. A rider is carried up to 4 blocks a tick, so fast groups keep their riders.
+
+You stay with the group through a jump or a short step off its edge instead of being left in mid air. Leaving it in the air keeps the group's motion, up to 2 blocks a tick.
+
+Other players see riders steady on the deck: each rider's spot on the group is sent in the group's own frame, and every client draws the rider at that spot on the group as it draws the group (`RiderAnchors`, see [Networking and client](networking-and-client.md#riders)).
+
+### Mobs climbing on
+
+Pathfinding only sees world blocks, so on its own a mob gets stuck at the foot of a fallen tree. Since 0.3.0 a walking mob that bumps into a solid group jumps onto it as it would onto a block, if the step is low enough to clear with a jump (about 1.25 blocks). Once its path gives out, it walks straight at a target standing up on a group.
 
 ### Being pushed out
 
@@ -131,9 +139,11 @@ A right click on a group is handled in this order, and the first one that applie
 
 1. **Drag mode** (`/zarith drag`): pick the group up, or drop what you hold.
 2. **An axe in either hand**: strips logs, wood, stems, hyphae and bamboo blocks, scrapes oxidised copper, or removes wax. The block changes in place and the group reshapes if its shape changed. `canStrip(cell)` can refuse it.
-3. **Flint and steel or a fire charge in either hand**: lights the block you clicked.
+3. **Flint and steel or a fire charge in either hand**: a block that takes fire itself (TNT) gets it first, as in the world, so TNT primes instead of burning. Otherwise it lights the block you clicked.
 4. **Link tool** (`/zarith link`): pick it for a joint.
 5. **A vehicle seat**: gets in, if the group is a vehicle and the seat is free. Sneak right click never mounts.
+6. **Build mode** (`/zarith build`) with a block item: places it against the clicked block and adds it to the group. Clicking a lever or chest uses it instead, unless you sneak.
+7. **The block itself**: as vanilla does it, the held item on the block first, then the bare block, so chests open, levers flip and doors swing. Sneaking with something in hand skips the block. This runs at the block's made-up position (see [Block entities](block-groups.md#block-entities)), so the block's own code works unchanged.
 
 ### Mining
 
@@ -145,6 +155,14 @@ When the client finishes, the block disappears at once on that client and the se
 * the player is not mining faster than half the time the block should take.
 
 If both pass, the block drops its items when the player has the right tool, the tool loses durability, the mined statistic and food exhaustion are applied, and the block is removed for everyone. If the server refuses, the block reappears on the miner's client after 30 ticks.
+
+### Better Combat
+
+Better Combat swings a weapon unless the crosshair is on a block, and a group is an entity. Since 0.3.0 Zarith tells Better Combat that a group's block under the crosshair is a block, so an axe or any weapon mines it instead of swinging at the air. The mixin does nothing without Better Combat.
+
+### Pick block
+
+Middle click works on a group's block: in creative it puts the block in your hand, and in survival it selects the block if it is in your inventory.
 
 ### Left click while holding
 

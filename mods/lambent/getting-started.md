@@ -6,8 +6,8 @@
 ## Installing for players
 
 Put the Lambent jar for your Minecraft version and loader in the client's `mods` folder. The jar names
-follow `lambent-<loader>-<minecraft>-<version>.jar`, for example `lambent-neoforge-1.21.1-0.1.0.jar` or
-`lambent-forge-1.20.1-0.1.0.jar`.
+follow `lambent-<loader>-<minecraft>-<version>.jar`, for example `lambent-neoforge-1.21.1-0.5.0-hotfix2.jar` or
+`lambent-forge-1.20.1-0.5.0-hotfix2.jar`.
 
 Lambent is client only. Servers do not need it. A server that has it loads it and does nothing, and a
 server without it lets players who have it join.
@@ -42,13 +42,13 @@ repositories {
 
 dependencies {
     // ModDevGradle legacyforge on 1.20.1
-    modImplementation "com.raiiiden.lambent:lambent-forge-1.20.1:0.1.0"
+    modImplementation "com.raiiiden.lambent:lambent-forge-1.20.1:0.5.0-hotfix2"
 
     // ModDevGradle on NeoForge
-    implementation "com.raiiiden.lambent:lambent-neoforge-26.3:0.1.0"
+    implementation "com.raiiiden.lambent:lambent-neoforge-26.3:0.5.0-hotfix2"
 
     // A vanilla-only common project
-    compileOnly "com.raiiiden.lambent:lambent-common-26.3:0.1.0"
+    compileOnly "com.raiiiden.lambent:lambent-common-26.3:0.5.0-hotfix2"
 }
 ```
 
@@ -62,7 +62,7 @@ Declare `lambent` as a required client-side dependency that loads before your mo
 [[dependencies.yourmod]]
     modId="lambent"
     mandatory=true
-    versionRange="[0.1.0,)"
+    versionRange="[0.5.0,)"
     ordering="AFTER"
     side="CLIENT"
 ```
@@ -73,7 +73,7 @@ Declare `lambent` as a required client-side dependency that loads before your mo
 [[dependencies.yourmod]]
     modId="lambent"
     type="required"
-    versionRange="[0.1.0,)"
+    versionRange="[0.5.0,)"
     ordering="AFTER"
     side="CLIENT"
 ```
@@ -140,18 +140,19 @@ Dev client options:
 | `-Pmc_username=Name` | The dev player's name. |
 | `-PquickPlay="World"` | Loads straight into that singleplayer world. |
 | `-Plambent.shaders` | Adds Iris and Sodium (Oculus and Embeddium on 1.20.1) to the dev client. 1.20.1 and 1.21.1 only. |
-| `-Plambent.selftest` | Runs the in-game self-test and closes the game. See [Testing](testing.md). |
+| `-Plambent.selftest` | Runs the in-game self-test and closes the game, once it is put back from `selftest/`. See [Testing](testing.md). |
 
 ### Layout
 
 ```
 versions/<mc>/
   gradle.properties           that version's Minecraft, loader and Java versions
-  common/                     vanilla only: api/, client/ (LambentClient, LambentConfig, render/, selftest/),
+  common/                     vanilla only: api/, client/ (LambentClient, LambentConfig, render/),
                               mixin/, shaders under assets/lambent/shaders/
   forge|neoforge/             the loader entry point and mods.toml / neoforge.mods.toml
 gradle/
   lambent-java.gradle         toolchain, repositories
   lambent-common.gradle       applied by each common project; publishes lambent-common-<mc>
   lambent-loader.gradle       compiles the common sources into the loader jar, fills in the toml, publishes
+selftest/                     the in-game self-test, kept out of the mod (see Testing)
 ```

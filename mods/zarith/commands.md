@@ -33,17 +33,21 @@ Spawns physics blocks of any block state, such as `minecraft:stone` or `minecraf
 
 ```text
 /zarith physicify <from> <to> [flags]
+/zarith physicify [flags]
 ```
 
-Turns every block in the box into its own physics block, in place. It skips air, liquids, unbreakable blocks and anything with a block entity (chests, furnaces, signs, so no items are ever lost). At most 4,096 blocks are converted, and the box itself can hold at most 16,384 positions.
+Turns every block in the box into its own physics block, in place. It skips air, liquids, unbreakable blocks and pistons in the middle of a push. Blocks with a block entity (chests, furnaces, signs, hoppers) go along with what they hold, so no items are lost. At most 4,096 blocks are converted, and the box itself can hold at most 16,384 positions.
+
+With no corners, it uses your [selection](#selection-tool) and then clears it.
 
 ### /zarith assemble
 
 ```text
 /zarith assemble <from> <to> [flags]
+/zarith assemble [flags]
 ```
 
-Turns every movable block in the box into **one** physics body: a house, a bridge, a statue. It takes the same blocks `physicify` does, up to 32,768 of them, from a box of at most 131,072 positions. Blocks with a collision shape become solid, the rest (torches, flowers, carpets) ride along. The body bears load, so mining or blowing out what holds part of it up makes that part fall. See [Destruction](destruction.md).
+Turns every movable block in the box into **one** physics body: a house, a bridge, a statue. It takes the same blocks `physicify` does, up to 32,768 of them, from a box of at most 131,072 positions. With no corners it uses your selection, like `physicify`. Chests, furnaces, redstone, pistons, hoppers and beacons keep working on the moving body: see [Block entities](block-groups.md#block-entities). Blocks with a collision shape become solid, the rest (torches, flowers, carpets) ride along. The body bears load, so mining or blowing out what holds part of it up makes that part fall. See [Destruction](destruction.md).
 
 ### /zarith rope
 
@@ -61,17 +65,52 @@ Hangs a chain of physics blocks between two points, 0.5 to 64 blocks long, one l
 
 Hangs a sheet of tiles, 1 to 16 each way (4 by 4 by default) in white carpet unless you give a block, from its top edge three blocks in front of you. Neighbouring tiles are ball jointed at the middle of their shared edge and tied across the diagonals with slack ropes, so it drapes, folds and flaps but holds together. The top edge is pinned unless `loose`.
 
-### /zarith car and /zarith motorcycle
+### /zarith vehicles
 
 ```text
-/zarith car [block]
-/zarith car manual [block]
-/zarith motorcycle [block]
+/zarith vehicles car [block]
+/zarith vehicles car manual [block]
+/zarith vehicles <motorcycle|boat|helicopter|plane|rocket|hover|tank> [block]
 ```
 
-Spawn a drivable vehicle five blocks ahead, facing where you look, built of oak planks unless you give a block, with black concrete wheels. `manual` gives the car a manual gearbox: R and V change gear, and S is the brake until you shift into reverse. Right click to get in, WASD to drive, jump for the handbrake, sneak to get out. [Cars and motorcycles](wheeled-vehicles.md#the-sandbox-car-and-motorcycle) describes how they are built.
+Spawns a drivable vehicle five blocks ahead, facing where you look. Tanks and rockets are built of iron blocks unless you give a block; the rest are oak planks. Wheels are black concrete. A boat spawned over water starts on the surface. Right click a vehicle to get in and sneak to get out. In 0.4.0 this replaced the old `/zarith car` and `/zarith motorcycle`.
+
+| Vehicle | Controls |
+|---|---|
+| `car` | WASD to drive, jump for the handbrake. `manual` gives it a manual gearbox: R and V change gear, and S is the brake until you shift into reverse. |
+| `motorcycle` | WASD to ride, jump for the handbrake. |
+| `boat` | W and S for the throttle, A and D to steer. |
+| `helicopter` | Hold jump to climb and the shift-down key (V) to descend. W and S tilt forward and back, A and D turn. |
+| `plane` | Hold jump to open the throttle and V to close it. W and S pitch (W is nose down), A and D roll, and steer on the ground. It needs about 70 blocks of runway; V with the throttle closed brakes. |
+| `rocket` | Hold jump to open the throttle and V to close it, WASD to tip it. It stands back up once the keys are let go. |
+| `hover` | WASD to fly, hold jump to rise and V to sink. It stays put when you get out. |
+| `tank` | W and S to drive, A and D to turn (on the spot when stopped), jump for the brake. A 5 by 6 hull with a turret on two tracks of four road wheels. |
+
+[Cars, motorcycles and tanks](wheeled-vehicles.md#the-sandbox-vehicles) describes how the car, motorcycle and tank are built.
 
 ## Tools
+
+### Selection tool
+
+```text
+/zarith select [on|off]
+/zarith select clear
+/zarith pos1 [pos]
+/zarith pos2 [pos]
+```
+
+Works like a WorldEdit wand. `/zarith select` with no argument toggles it. While it is on, left clicking a block sets corner 1 and right clicking one sets corner 2, without breaking or using the block. `pos1` and `pos2` set a corner by command: at the position given, or at the block you are looking at within 64 blocks.
+
+The box shows as a particle outline, which only you can see. It stays visible while the tool is on, and for a while after you set a corner. `/zarith assemble` and `/zarith physicify` with no corners act on the selection, then clear it and turn the tool off. Turning the tool off keeps the selection; `select clear` drops it. Turning the selection tool on turns off the link tool, drag mode and build mode.
+
+### Build mode
+
+```text
+/zarith build [on|off]
+/zarith build on float
+```
+
+Without an argument it toggles. While on, blocks you place become physics blocks with collision (and float too with `float`) instead of ordinary blocks. A block placed against a physics block or a block group joins it, and faces the way it would if the group stood square with the world. Doors, beds and other two-part blocks are placed normally. Turning build mode on turns off the selection tool, the link tool and drag mode.
 
 ### Drag mode
 

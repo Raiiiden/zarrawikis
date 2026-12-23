@@ -5,21 +5,22 @@
 
 Any block group can be made drivable by giving it a `com.raiiiden.zarith.group.GroupVehicle`. The vehicle holds a seat, settings for whatever moves it, and the controllers that turn the driver's keys into forces on the group's body.
 
-There are seven kinds of drive, each with its own page:
+There are eight kinds of drive, each with its own page:
 
 | Drive | Settings class | Controller | Page |
 |---|---|---|---|
-| Car | `VehicleSettings` (`Kind.CAR`) | `PhysicsVehicle` (Jolt's wheeled vehicle) | [Cars and motorcycles](wheeled-vehicles.md) |
-| Motorcycle | `VehicleSettings` (`Kind.MOTORCYCLE`) | `PhysicsVehicle` | [Cars and motorcycles](wheeled-vehicles.md) |
+| Car | `VehicleSettings` (`Kind.CAR`) | `PhysicsVehicle` (Jolt's wheeled vehicle) | [Cars, motorcycles and tanks](wheeled-vehicles.md) |
+| Motorcycle | `VehicleSettings` (`Kind.MOTORCYCLE`) | `PhysicsVehicle` | [Cars, motorcycles and tanks](wheeled-vehicles.md) |
+| Tank | `VehicleSettings` (`Kind.TRACKED`) | `PhysicsVehicle` (Jolt's tracked vehicle) | [Tracked vehicles](wheeled-vehicles.md#tracked-vehicles) |
 | Boat | `BoatSettings` | `PhysicsBoat` | [Boats](boats.md) |
 | Helicopter | `HelicopterSettings` | `PhysicsHelicopter` | [Helicopters](helicopters.md) |
 | Plane | `PlaneSettings` | `PhysicsPlane` | [Planes](planes.md) |
 | Rocket | `RocketSettings` | `PhysicsRocket` | [Rockets](rockets.md) |
 | Hover ship | `HoverSettings` | `PhysicsHover` | [Hover ships](hover-ships.md) |
 
-Cars and motorcycles use Jolt's own vehicle simulation. The other five are controllers I wrote: Jolt knows nothing about them, and once a tick each one reads the body's state and adds forces and spin for the next step.
+Cars, motorcycles and tanks use Jolt's own vehicle simulation. The other five are controllers I wrote: Jolt knows nothing about them, and once a tick each one reads the body's state and adds forces and spin for the next step.
 
-Cars and motorcycles have sandbox commands (`/zarith car`, `/zarith motorcycle`). Boats, helicopters, planes, rockets and hover ships are backend only for now: there is no command that spawns one, and I haven't tuned their default numbers in game yet. Treat the defaults as a starting point.
+Since 0.4.0 every kind has a sandbox command under `/zarith vehicles` (`car`, `motorcycle`, `boat`, `helicopter`, `plane`, `rocket`, `hover`, `tank`), and each tells you its controls when it spawns. See [Commands](commands.md#zarith-vehicles). The numbers on the boat, helicopter, plane, rocket and hover ship pages are their defaults; treat them as a starting point for your own vehicles.
 
 ## Frame
 
@@ -83,7 +84,7 @@ Right click a vehicle with your main hand to get in. Sneak right click never mou
 
 ### Keys
 
-| Key | Default | Cars and motorcycles | Boat | Helicopter | Plane | Rocket | Hover ship |
+| Key | Default | Cars, motorcycles and tanks | Boat | Helicopter | Plane | Rocket | Hover ship |
 |---|---|---|---|---|---|---|---|
 | Forward / Back | W / S | Throttle and brake | Ahead / astern | Tilt nose down / up | Stick forward / back | Tip nose forward / back | Drive forward / back |
 | Left / Right | A / D | Steer | Rudder | Turn | Roll (with some rudder) | Tip nose left / right | Turn |

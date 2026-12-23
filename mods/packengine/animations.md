@@ -118,3 +118,60 @@ works as in Blockbench: `true` repeats, `hold_on_last_frame` holds the last fram
 ends at the clip length.
 
 To play a body pose from code, see [Playing a third-person pose](java-api.md#playing-a-third-person-pose).
+
+### Automatic third person
+
+`"third_person": "auto"` poses the holder's arms without a third-person animation file. Every frame,
+PackEngine reads the `right_hand` and `left_hand` bones of the first-person model and copies their
+rotation onto the third-person arms.
+
+* Each shoulder stays on the body. It only moves as far as its first-person arm left its rest place,
+  up to `max_offset` pixels, so a swing turns the arm instead of throwing it across the screen.
+* The look direction turns the whole pose, so the item points where the player looks.
+* The model is drawn in the hand the way it sits in the first-person hand, without the camera bone's
+  own cubes. It's scaled so the first-person arm matches a 12 pixel player arm, then made smaller if
+  its longest side would be more than `max_item_length`.
+* The second arm joins in when the free first-person fist is near the other fist or touching the item
+  (both hands on a handle, like a sledgehammer or a spear). It hangs at the side when it's away from
+  both (a knife). Its fist aims at the spot where the first-person fist holds the item, so it stays on
+  the handle through swings. If PackEngine guesses wrong for an item, set `two_handed`.
+* A left-handed player gets the whole pose mirrored.
+* Clips from `third_person_animation` still play on top and replace any part they animate.
+* It can't be used together with `held_icon`, which replaces the held model.
+
+```json
+"third_person": "auto"
+```
+
+Or, to tune it:
+
+```json
+"third_person": {
+  "mode": "auto",
+  "hand": "right",
+  "max_offset": 1.5,
+  "follow_pitch": 1.0,
+  "item_scale": "auto",
+  "item_scale_factor": 1.0,
+  "item_offset": [0, 0, 0],
+  "max_item_length": 36,
+  "two_handed": "auto",
+  "hidden_bones": ["muzzle_flash"]
+}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `mode` | `"auto"` | `"none"` turns it off. |
+| `hand` | `"right"` | Which first-person arm holds the item. |
+| `max_offset` | `1.5` | How far, in pixels, a shoulder may move from its place on the body. |
+| `follow_pitch` | `1.0` | How much of the look pitch turns the pose, from `0` to `1`. |
+| `item_scale` | `"auto"` | A fixed scale for the held model instead of the automatic one. |
+| `max_item_length` | `36` | Longest side, in pixels, the automatic scale allows. |
+| `item_scale_factor` | `1.0` | Multiplies the held model's scale around the fist. `0.5` draws it half size in the same grip. |
+| `item_offset` | `[0, 0, 0]` | Moves the held model, in pixels, like a position keyframe on the whole model, to change where the hand grips it. The free hand follows. |
+| `two_handed` | `"auto"` | `true` always puts the second hand on the item, `false` never does. `"auto"` decides from the first-person grip. |
+| `hidden_bones` | `[]` | Bones left out of the held model in third person only. |
+
+Third-person clips and automatic third person work on every version: 1.20.1, 1.21.1, 26.1.2 and
+26.2. On 26.1.2 and 26.2, armor follows the posed arms too.

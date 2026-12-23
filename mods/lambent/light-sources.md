@@ -20,9 +20,10 @@ LambentClient.unregister(LightSource source);
 or a method reference will do. Register from client-only code, once, while the client starts.
 
 **Priority.** Sources are asked highest priority first, and sources with the same priority are asked
-in the order they registered. Every kind of light has a fixed room per frame (see
-[Lights](lights.md#lights-the-limits)). Past it, what a source hands over is dropped, so the sources
-asked first keep their lights. Veltorque uses:
+in the order they registered. Lambent sets no limit on how many lights a frame holds, so each source
+should keep to a limit of its own. Only when the graphics card runs out of room (see
+[Lights](lights.md#how-many-lights)) is what a source hands over dropped, and then the sources asked
+first keep their lights. Veltorque uses:
 
 | Priority | Source | Why |
 |---|---|---|
@@ -47,7 +48,7 @@ The other sources keep running. Failed sources come back on when the resources r
 | `ambient(Vec3 at)` | The same, at the sky light of a world point. |
 | `weather()` | How much lamps should show because of rain and storms alone: 0.35 in rain, up to 0.6 in a thunderstorm. |
 | `lamps()`, `glows()`, `lenses()`, `points()` | How many of each have been handed over so far this frame, by every source. |
-| `lampRoom()`, `glowRoom()`, `lensRoom()`, `pointRoom()` | Whether there is room for one more. Check before doing expensive work. |
+| `lampRoom()`, `glowRoom()`, `lensRoom()`, `pointRoom()` | Whether the graphics card has room for one more. Always `true` until Lambent finds the card's limit. Check before doing expensive work. |
 
 ### Darkness
 
@@ -79,12 +80,12 @@ time. Call it only when the light is actually on, and multiply the color by it.
 
 ## Handing over lights
 
-Each call returns `true` if the light was taken and `false` if its kind was already full.
+Each call returns `true` if the light was taken and `false` if the graphics card had no room for it.
 
 | Call | Kind | Page |
 |---|---|---|
-| `pair(key, beam, holder, first, last, direction, up, aimFirst, shineFirst, aimLast, shineLast, color, ambient)` | Spot light: two beams sharing one shadow map | [Lights](lights.md#pair) |
-| `spot(key, beam, holder, position, direction, shining, color, ambient, glare, handheld)` | Spot light: one beam | [Lights](lights.md#spot) |
+| `pair(key, beam, holder, first, last, direction, up, aimFirst, shineFirst, aimLast, shineLast, color, ambient[, entityShadows, blockShadows])` | Spot light: two beams sharing one shadow map | [Lights](lights.md#pair) |
+| `spot(key, beam, holder, position, direction, shining, color, ambient, glare, handheld[, entityShadows, blockShadows])` | Spot light: one beam | [Lights](lights.md#spot) |
 | `lamp(Lamp)` | Spot light worked out by hand | [Lights](lights.md#lamp) |
 | `point(Point)` | Point light | [Lights](lights.md#point) |
 | `glow(Glow)` | Glowing lens | [Lights](lights.md#glow) |

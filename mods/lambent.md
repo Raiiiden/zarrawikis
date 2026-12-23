@@ -18,15 +18,19 @@ and the [settings](lambent/settings-and-performance.md).
 
 ## What Lambent gives you
 
-| Kind | What it is | Room per frame |
-|---|---|---|
-| Spot lights | A pair of beams sharing one shadow map (headlights) or a single beam (a flashlight). They light what they hit and cast real shadows from blocks and entities, show as lit haze with dust in the air, and tint through stained glass. | 4 |
-| Point lights | Light all round a point (a flare). No shadow map, but blocks between the light and a surface still stop it, and it stays inside the hollow it burns in. | 6 |
-| Glows | A lit lens facing a direction, with an optional streak of glare across the screen. | 48 |
-| Lens bloom | A tight glow and a wide halo round a lit lamp's box. | 16 |
+| Kind | What it is |
+|---|---|
+| Spot lights | A pair of beams sharing one shadow map (headlights) or a single beam (a flashlight). They light what they hit and cast real shadows from blocks and entities, show as lit haze with dust in the air, and tint through stained glass. Closed doors and trapdoors stop them. |
+| Point lights | Light all round a point (a flare), or along a short tube (a tracer). No shadow map, but blocks between the light and a surface still stop it, and it stays inside the hollow it burns in. |
+| Glows | A lit lens facing a direction, with an optional streak of glare across the screen. |
+| Lens bloom | A tight glow and a wide halo round a lit lamp's box. |
 
-All of them are drawn after the level, before the hand. Under an Iris or Oculus shader pack they are
-drawn over the pack's last pass.
+Lambent sets no limit on how many lights there are. Each mod decides how many it hands over, and
+Lambent's shaders grow to fit them. Only the graphics card can run out of room (see
+[Lights](lambent/lights.md#how-many-lights)).
+
+All of them are drawn after the level, before the hand, and the first-person hand is lit by them too.
+Under an Iris or Oculus shader pack they are drawn over the pack's last pass.
 
 ## Supported versions
 
@@ -38,17 +42,17 @@ drawn over the pack's last pass.
 | 26.2 | NeoForge | 25 | OpenGL only: no lights when Minecraft runs on Vulkan. Reversed depth. |
 | 26.3 | NeoForge | 25 | OpenGL only, as 26.2. Mojang's GPU API moved to `com.mojang.renderpearl`. |
 
-The current version is `0.1.0`. The API is the same on every version; the differences are listed in
+The current version is `0.5.0-hotfix2`. The API is the same on every version; the differences are listed in
 [Version differences](lambent/version-differences.md).
 
 ## Pages
 
 * [Getting started](lambent/getting-started.md): installing, depending on Lambent, a first light source, building.
-* [Light sources](lambent/light-sources.md): `LightSource`, `LightFrame`, priorities, room, fading, darkness.
+* [Light sources](lambent/light-sources.md): `LightSource`, `LightFrame`, priorities, fading, darkness.
 * [Lights reference](lambent/lights.md): `Beam`, `Lamp`, `Point`, `Glow`, `Lens`, `Lights`, with every field explained.
-* [Rendering](lambent/rendering.md): what happens in a frame, the shadow maps, the light pass, shader packs, `AfterLights`.
-* [Settings and performance](lambent/settings-and-performance.md): `lambent-client.properties` and what each setting costs.
-* [Testing](lambent/testing.md): the in-game self-test.
+* [Rendering](lambent/rendering.md): what happens in a frame, the shadow maps, the light pass, shader packs, `BeforeLights`, `AfterLights`, `ShadowCaster`.
+* [Settings and performance](lambent/settings-and-performance.md): the client settings and what each one costs.
+* [Testing](lambent/testing.md): the in-game self-test, kept outside the mod.
 * [Version differences](lambent/version-differences.md): what changes between Minecraft versions.
 
 ## Conventions used on every page

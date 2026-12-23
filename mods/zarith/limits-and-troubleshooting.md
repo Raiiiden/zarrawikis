@@ -20,6 +20,11 @@
 | Packet range | Entities within 64 blocks of the sender | `ZarithNetwork` |
 | Settings arrays in packets | 256 values each | `GroupVehicle.readSpawn` |
 | Wheels sent per vehicle | 256 values (85 wheels) | `ZarithNetwork` |
+| Made-up block positions per group | One 4096 by 4096 square past x = 31,000,000 | `HostedBlocks` |
+| Boxes in a `CellShapes` shape | 48 | `BlockBodies` |
+| Moving parts per body | 15 | `BodyShape.MAX_PART` |
+| Rider carried per tick | 4 blocks | `BlockGroupEntity` |
+| Selection corner by look | Within 64 blocks | `ZarithCommands` |
 
 The `/zarith` limits are only on the commands. From code you can build bigger groups, within the body and memory limits.
 
@@ -45,12 +50,25 @@ Groups being still is what makes everything cheap: they sleep, stop sending pose
 |---|---|---|
 | `no Jolt native is bundled for os.name=...` | An OS or CPU with no native, such as 32 bit Windows or a RISC-V board. | None; physics is not available there. |
 | `jolt-jni classes were loaded by ... Another mod probably bundles its own jolt-jni` | Another jar carries jolt-jni. | Find the mod that bundles `com.github.stephengold.joltjni` and remove it, or have it depend on Zarith instead. |
-| `UnsatisfiedLinkError` | The native could not be loaded: a damaged file, or missing system libraries on Linux. | Delete `<game dir>/.zarith/natives/` and launch again. On Linux, check the C++ runtime is installed. |
+| `UnsatisfiedLinkError` | The native could not be loaded: a damaged file, or missing system libraries on Linux. | Delete `<game dir>/.zarith/natives/` and launch again. On Linux, check the C++ runtime is installed. `GLIBC_2.29 not found` and similar on old servers are handled since 0.3.0 by the fallback build (glibc 2.17); update Zarith if you still see them. |
 | `bundled native not found on the classpath` | A Zarith jar built without its natives. | Use a release jar from `buildAll`, not a `common` jar. |
 
 ### The game will not start: split package or module conflict
 
 Forge and NeoForge refuse to launch when two mods export the same packages. If the error names `com.github.stephengold.joltjni`, a mod other than Zarith bundles jolt-jni. Only Zarith may carry it.
+
+### The game will not start with Slabbed, Lithium or Sable
+
+* Slabbed on Forge 1.20.1 and Lithium clashed with Zarith's `@Redirect` mixins. Fixed in 0.3.0.
+* Sable on 1.21.1 hooked the same sneak-edge check. Fixed in 0.4.0.
+
+### Can't join a server that doesn't have Zarith
+
+Before 0.4.0, NeoForge and Forge required Zarith's network channel, so servers without it (vanilla included) refused the connection. Update to 0.4.0, where the channel is optional. Physics blocks are then simply not there.
+
+### `ConcurrentModificationException` in `SolidIndex.near`
+
+A random crash with many physics blocks, mostly with mods that work on other threads (async particles). Fixed in 0.4.0: the nearby lookup is safe from several threads.
 
 ### A group floats in the air
 

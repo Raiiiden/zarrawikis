@@ -21,6 +21,10 @@ Everything on this page lives in `core` (packages `com.raiiiden.zarith.core.jolt
 
 `load()` fails, with a reason, in these cases: no native for this OS and architecture, the native could not be extracted or loaded, or the jolt-jni classes came from a different class loader than Zarith (another mod bundles jolt-jni).
 
+Zarith uses jolt-jni's double precision build (`ReleaseDp`) since 0.4.0. Body positions are `Vector3d` throughout, and physics stays smooth far past the world border. In single precision bodies moved in visible steps far from spawn: about 1/16 of a block per step at 1 million blocks, and a whole block at 12 million.
+
+On Linux, jolt-jni's native needs glibc 2.35. If it will not load, Zarith falls back to its own build of the same source, which needs glibc 2.17, extracted into a `compat` subfolder. This fixes `GLIBC_2.29 not found` and similar errors on older servers.
+
 If the native file from an earlier launch is already in `.zarith/natives/6.0.0/` and has the same size as the bundled one, it is reused. On Windows a DLL that another game instance has loaded cannot be replaced; Zarith treats the file already there as correct in that case.
 
 ## PhysicsSpace
@@ -69,7 +73,7 @@ So a body that passes soft terrain falls through leaves, while everything else l
 | `reshape(PhysicsBody, BodyShape)` | Swaps the shape in place, keeping the body's origin where it is. Rebuilds the body's joints and vehicle so they stay correct about the new centre of mass. Returns `false` and changes nothing if no box in the new shape collides. |
 | `createJoint(a, b, JointSettings)` | See [Joints](joints.md). `b` may be `null` to pin `a` to the world. |
 | `destroyJoint(PhysicsJoint)`, `joints()` | |
-| `createVehicle(PhysicsBody, VehicleSettings)` | Adds Jolt's wheeled vehicle. A body has at most one; creating a second replaces the first. Returns `null` without wheels. See [Cars and motorcycles](wheeled-vehicles.md). |
+| `createVehicle(PhysicsBody, VehicleSettings)` | Adds Jolt's wheeled vehicle. A body has at most one; creating a second replaces the first. Returns `null` without wheels. Also builds tracked vehicles. See [Cars, motorcycles and tanks](wheeled-vehicles.md). |
 | `destroyVehicle(PhysicsVehicle)` | |
 | `step()` | Advances one tick. `LevelPhysics` calls it; call it yourself only for a space you made. |
 | `setPaused(boolean)`, `isPaused()` | A paused space keeps every body where it is. Resuming wakes all bodies. |
@@ -101,6 +105,16 @@ BodyShape table = new BodyShape()
 * `density`: kg per cubic metre for this box, or `Float.NaN` for the settings density.
 * `collides`: `false` for a mass only box. It adds weight and changes how the body turns, but never touches anything. Vehicles use this for ballast.
 
+### Turned boxes and moving parts
+
+Since 0.3.0 a box can be turned about its own middle and can belong to a part:
+
+```java
+shape.addTurned(cx, cy, cz, hx, hy, hz, qx, qy, qz, qw, density, collides, part);
+```
+
+The box is given by its middle and its half sizes along its own axes, turned by the quaternion `(qx, qy, qz, qw)`. Part 0 is the body itself. Parts 1 to 15 (`BodyShape.MAX_PART`) are sets of boxes that move together on the body, such as a turret, a gun or a door. Move a part with `PhysicsSpace.posePart(body, part, px, py, pz, qx, qy, qz, qw)`: its boxes as described, turned about the body frame's origin and then moved, all in the body's frame, applied before the next step. Parts collide where they are posed, but their mass stays where it was described.
+
 Boxes thinner than 0.06 m on any axis are padded to that, since Jolt rejects flat boxes. That is why carpets and pressure plates still work as bodies.
 
 How the shape becomes a Jolt shape:
@@ -110,7 +124,7 @@ How the shape becomes a Jolt shape:
 * Boxes that share a whole face are merged into one, along X, then Z, then Y, for up to four rounds. Seams between the boxes of a compound catch on anything sliding across them; a single box has none.
 * Convex radius is Jolt's default or half the smallest half extent, whichever is smaller.
 
-Other methods: `isEmpty()`, `boxCount()`, `boxes()` (each as `{centreX, centreY, centreZ, halfX, halfY, halfZ, density, collides}`), `volume()`, `mass(defaultDensity)`.
+Other methods: `isEmpty()`, `boxCount()`, `boxes()` (each as `{centreX, centreY, centreZ, halfX, halfY, halfZ, density, collides, qx, qy, qz, qw, part}`), `volume()`, `mass(defaultDensity)`.
 
 ## BodySettings
 

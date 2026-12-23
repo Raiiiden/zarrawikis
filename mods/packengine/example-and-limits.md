@@ -3,6 +3,26 @@
 [Back to PackEngine](../packengine.md)
 {: .back}
 
+## Example pack to download
+
+[propital_example.zip](../../assets/packengine/propital_example.zip) is a complete pack with one
+item: a propital injector. Put the zip in `.minecraft/packengine/` as it is and restart. Get the item
+with `/give @s packengine:propital_example_propital`.
+
+It shows:
+
+* a model with `left_hand` and `right_hand` bones for the arms
+* an `idle` clip and a `use` clip
+* right click: vanilla sounds timed to the use clip, then healing and regeneration when it ends
+* left click: a two-step `combo`, a stab and then a backhand slash
+* a stab hitbox sized from the model's `propital` bone, with an `offset` of 0.5 so it reaches close in
+* a slash hitbox with `follow_bone` and a `duration` of 4 ticks, so it moves with the blade
+* holding left click: a `charge` that winds up and releases a heavy stab for up to 2.5 times damage
+* `on_hit` actions that slow the target and make it glow, and an `on_miss` whiff sound
+* `max_targets` and `durability` on the attack, and `particle` and `camera_kick` on the hitboxes
+* a flat inventory icon (`icon`)
+* a name and tooltip from `lang/en_us.json`
+
 ## Full example
 
 ```json

@@ -41,10 +41,13 @@ registered their items, so the real registry ID is `packengine:my_pack_medkit`. 
 | `first_person_offset` | 3 numbers | none | XYZ offset in Bedrock units, set by hand. |
 | `hide_second_skin_layer` | boolean | `false` | Hide the second skin layer on the first-person arms. |
 | `flip_arms` | boolean | `true` | Turn the first-person arms 180 degrees on X when `camera_bone` is set. |
-| `icon` | resource location | none | Flat inventory sprite (`ns:textures/item/x.png`). The 3D model still shows in hand, on the ground and in item frames. |
+| `icon` | resource location | none | Flat inventory sprite (`ns:textures/item/x.png`). The 3D model still shows in hand, on the ground and in item frames. See [Inventory icons](#inventory-icons). |
+| `baked_icon` | `true` or object | none | Draw the model once and use that picture as the inventory icon. Ignored while `icon` is set. See [Inventory icons](#inventory-icons). |
 | `held_icon` | resource location | none | Flat sprite shown in third-person hands and on the ground in place of the 3D model, sized like a vanilla item. Without it the first-person model is drawn there. |
 | `third_person_animation` | resource location | none | Animation file that poses the holder's body in third person. See [Third-person animations](animations.md#third-person-animations). |
+| `third_person` | `"auto"` or object | none | Pose the holder's arms in third person from the first-person animation and draw the model in the hand. Can't be used with `held_icon`. See [Automatic third person](animations.md#automatic-third-person). |
 | `follow_head` | list of part names | `[]` | Parts of `third_person_animation` that also turn with the head, e.g. `["left_arm"]` for a hand reaching to the face. |
+| `curios` | slot, list or object | none | Curios slots the item can be worn in. See [Curios slots](armor.md#curios-slots). |
 
 ## Item types
 
@@ -53,6 +56,40 @@ by default (`single_use`); a `device` can be used forever by default (`infinite`
 
 `equippable` has no use behavior yet, but its equip and unequip animations play. The old misspelling
 `equipable` still works.
+
+## Inventory icons
+
+The inventory icon comes from the first of these the item has:
+
+1. `icon`: a flat PNG, like any vanilla item.
+2. `baked_icon`: the model drawn once in its rest pose and kept as a picture. The `left_hand` and
+   `right_hand` bones and everything under them are left out, and the picture is framed on what's
+   left, so the model sits in the middle of the slot and fills it.
+3. Neither: the live first-person model, animated as it is in hand.
+
+`baked_icon` can be `true` for a three-quarter view, or an object:
+
+```json
+{
+  "baked_icon": {
+    "yaw": 30,
+    "pitch": 12,
+    "hidden_bones": ["strap"]
+  }
+}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `yaw` | `30` | Degrees the model is turned around its vertical axis. `0` shows the side the player sees in first person. |
+| `pitch` | `12` | Degrees the camera looks down on it. |
+| `hidden_bones` | `[]` | Extra bones to leave out of the icon, along with everything under them. |
+
+Setting both `icon` and `baked_icon` logs a warning, and the flat sprite wins. An unknown field
+inside `baked_icon` is logged and ignored.
+
+The picture is made once per resource reload, so a baked icon costs no more to draw than a flat one.
+Baked icons need 1.20.1 or 1.21.1.
 
 ## Translations
 

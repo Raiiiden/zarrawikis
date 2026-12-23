@@ -5,7 +5,7 @@
 
 ## Installing for players
 
-Put the Zarith jar for your Minecraft version and loader in the `mods` folder. The jar names follow `zarith-<loader>-<minecraft>-<version>.jar`, for example `zarith-neoforge-26.3-0.2.3.jar` or `zarith-forge-1.20.1-0.2.3.jar`. On Fabric you also need Fabric API.
+Put the Zarith jar for your Minecraft version and loader in the `mods` folder. The jar names follow `zarith-<loader>-<minecraft>-<version>.jar`, for example `zarith-neoforge-26.3-0.4.0.jar` or `zarith-forge-1.20.1-0.4.0.jar`. On Fabric you also need Fabric API.
 
 The jar carries the Jolt native library for these platforms:
 
@@ -53,13 +53,13 @@ repositories {
 
 dependencies {
     // ForgeGradle on 1.20.1
-    implementation fg.deobf("com.raiiiden.zarith:zarith-forge-1.20.1:0.2.3")
+    implementation fg.deobf("com.raiiiden.zarith:zarith-forge-1.20.1:0.4.0")
 
     // ModDevGradle on NeoForge
-    implementation "com.raiiiden.zarith:zarith-neoforge-26.3:0.2.3"
+    implementation "com.raiiiden.zarith:zarith-neoforge-26.3:0.4.0"
 
     // A vanilla-only common project
-    compileOnly "com.raiiiden.zarith:zarith-common-26.3:0.2.3"
+    compileOnly "com.raiiiden.zarith:zarith-common-26.3:0.4.0"
 }
 ```
 
@@ -73,7 +73,7 @@ Declare `zarith` as a required dependency that loads before your mod.
 [[dependencies.yourmod]]
     modId="zarith"
     mandatory=true
-    versionRange="[0.2.3,)"
+    versionRange="[0.4.0,)"
     ordering="AFTER"
     side="BOTH"
 ```
@@ -84,7 +84,7 @@ Declare `zarith` as a required dependency that loads before your mod.
 [[dependencies.yourmod]]
     modId="zarith"
     type="required"
-    versionRange="[0.2.3,)"
+    versionRange="[0.4.0,)"
     ordering="AFTER"
     side="BOTH"
 ```
@@ -93,7 +93,7 @@ Declare `zarith` as a required dependency that loads before your mod.
 
 ```json
 "depends": {
-  "zarith": ">=0.2.3"
+  "zarith": ">=0.4.0"
 }
 ```
 

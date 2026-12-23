@@ -106,6 +106,45 @@ ThirdPersonAnimations.stop(entityId);                              // fades it o
 
 A pose started this way wins over the held items' paired clips until it ends.
 
+## Rig clips on any player's arms
+
+If your mod draws its own first-person hands from a rig item (an item whose model is only the hands,
+shown with `PackEngineRig.stack`), it can show the same clip on the third-person arms of any player,
+whatever they're holding:
+
+```java
+// client side, on every client that should see it
+PackEngineRig.playOn(entityId, rigItem, "chop", 2); // extra animation name, blend ticks
+PackEngineRig.stopOn(entityId);                     // fades it out early
+PackEngineRig.playingOn(entityId);                  // true until it starts fading out
+```
+
+* The arms are posed the way [`"third_person": "auto"`](animations.md#automatic-third-person) would
+  pose them, from the entity's main arm. The rig item's own `third_person` settings are used, or the
+  defaults.
+* The pose fades in and out over 3 ticks and ends with the clip. Playing it again while it runs
+  restarts the clip without fading in from nothing.
+* Nothing is drawn in the hand. The held item renders as usual.
+* `playOn` returns false when the item has no extra animation with that name.
+
+This works on every version.
+
+## Drawing at a bone
+
+Your mod can draw its own geometry at a bone of a pack item, such as a picture on a page that the clip
+moves around:
+
+```java
+// client side, once, on the render thread
+PackEngineRig.drawAtBone(rigItem, "icon", (stack, pose, buffers, light) -> {
+    // pose sits at the bone's pivot, turned with it, in blocks (1/16 per Blockbench pixel)
+});
+```
+
+The drawer runs after the model, so it can use any render type from `buffers`. It runs in first
+person and in automatic third person, and only while the bone and its cubes are shown. It returns
+false when the item isn't a pack item. This only works on 1.20.1 and 1.21.1.
+
 ## Armor hooks
 
 `PackEngineArmorApi` lets a mod extend pack armor. Register from your mod constructor, before packs
@@ -120,3 +159,19 @@ are read.
 
 `PackEngineArmorClientApi` adds client-side render hooks, extra worn stacks for accessory slots, and
 skin layer rules.
+
+### Render hooks
+
+An `ArmorRenderHook` only needs to override the methods it uses. Every method does nothing by
+default, so check the definition (or your extension block on it) and only act on your own pieces.
+
+| Method | When it's called | Use it to |
+|---|---|---|
+| `heldAnimation`, `trackedBones`, `hidden` | every draw | Play an animation, follow bones, show or hide bones. |
+| `texture` | once per draw, before drawing | Swap the texture, for example to a damaged copy. Later hooks see what earlier ones returned. |
+| `buffer` | once per draw, after `texture` | Wrap the vertex buffer to change the cubes' vertices. |
+| `bone` | each bone as the model is walked | Find out which bone the next vertices belong to, with the pose at that bone. |
+| `afterRender` | after drawing | Draw extra models at tracked bones. |
+| `iconYaw` | while baking the icon | Add yaw to the inventory icon. |
+
+The entity is `null` when the piece is drawn as an item: in the inventory, in hand or in a frame.

@@ -14,13 +14,13 @@ I wrote this wiki for developers who want to use Zarith from their own mod, or w
 | Area | What it is | Page |
 |---|---|---|
 | Core physics | One Jolt world per dimension, dynamic bodies built from boxes, the world's blocks mirrored in as static colliders. No Minecraft classes in it. | [Physics core](zarith/physics-core.md) |
-| Block groups | An entity holding any number of blocks that move as one body. It collides, floats, burns, can be mined block by block, and splits apart when it loses the blocks holding it together. | [Block groups](zarith/block-groups.md) |
+| Block groups | An entity holding any number of blocks that move as one body. It collides, floats, burns, can be mined block by block, and splits apart when it loses the blocks holding it together. Chests, furnaces, redstone, pistons, hoppers and beacons keep working on it, and a resting group lined up with the world connects to the blocks around it. | [Block groups](zarith/block-groups.md) |
 | World interaction | How groups deal with entities, water and lava, fire, tools, explosions and arrows. | [World interaction](zarith/world-interaction.md) |
 | Destruction | Structural load, collapse, blast wear, impact damage and debris cleanup. | [Destruction](zarith/destruction.md) |
 | Solids API | An interface any moving object can implement so players walk on it, projectiles hit it, and rain stops on it, without writing mixins. | [Solids API](zarith/solids-api.md) |
 | Joints | Welds, ball joints, hinges with motors, ropes and springs between bodies or to the world. | [Joints](zarith/joints.md) |
-| Vehicles | Cars and motorcycles on Jolt's wheel simulation, plus boats, helicopters, planes, rockets and hover ships. | [Vehicles](zarith/vehicles.md) |
-| Sandbox commands | `/zarith` for spawning, assembling, linking, dragging and testing. | [Commands](zarith/commands.md) |
+| Vehicles | Cars, motorcycles and tracked tanks on Jolt's wheel simulation, plus boats, helicopters, planes, rockets and hover ships. | [Vehicles](zarith/vehicles.md) |
+| Sandbox commands | `/zarith` for spawning, selecting, assembling, building, linking, dragging and testing. | [Commands](zarith/commands.md) |
 
 ## Supported versions
 
@@ -32,7 +32,7 @@ I wrote this wiki for developers who want to use Zarith from their own mod, or w
 | 26.2 | NeoForge, Fabric | 25 | |
 | 26.3 | NeoForge, Fabric | 25 | |
 
-The current version is `0.2.3`. All five Minecraft versions share the same core code and almost the same Minecraft code; the differences are listed in [Version differences](zarith/version-differences.md).
+The current version is `0.4.0`, on jolt-jni 6.0.0 (double precision). All five Minecraft versions share the same core code and almost the same Minecraft code; the differences are listed in [Version differences](zarith/version-differences.md).
 
 ## Pages
 
@@ -50,7 +50,7 @@ Reference:
 * [Solids API](zarith/solids-api.md): `ZarithSolid` and its helpers.
 * [Joints](zarith/joints.md): `JointSettings`, `PhysicsJoint`, joints saved on groups.
 * [Vehicles](zarith/vehicles.md): `GroupVehicle`, controls, the dashboard.
-  * [Cars and motorcycles](zarith/wheeled-vehicles.md)
+  * [Cars, motorcycles and tanks](zarith/wheeled-vehicles.md)
   * [Boats](zarith/boats.md)
   * [Helicopters](zarith/helicopters.md)
   * [Planes](zarith/planes.md)

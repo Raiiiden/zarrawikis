@@ -60,14 +60,18 @@ The R and V bindings are created with a translation string category (`key.catego
 
 | Mixin | 1.20.1, 1.21.1 | 26.1.2 | 26.2, 26.3 |
 |---|---|---|---|
-| `AbstractArrowMixin`, `EntityCollisionMixin`, `ExplosionMixin`, `FireBlockAccessor`, `LevelMixin`, `PlayerMixin`, `ProjectileUtilMixin`, `ServerGamePacketListenerMixin`, `ServerLevelMixin` | yes | yes | yes |
+| `AbstractArrowMixin`, `EntityCollisionMixin`, `ExplosionMixin`, `FireBlockAccessor`, `LevelMixin`, `LivingEntityMixin`, `MobMixin`, `PlayerMixin`, `ProjectileUtilMixin`, `ServerGamePacketListenerMixin`, `ServerLevelMixin`, `ServerPlayerGameModeMixin` | yes | yes | yes |
+| Block entities and redstone on groups (0.4.0): `BlockItemMixin`, `BlockStateBaseMixin`, `BeaconBlockEntityMixin`, `ComparatorBlockMixin`, `ContainerOpenersCounterMixin`, `DiodeBlockMixin`, `HopperBlockEntityMixin`, `LevelComparatorMixin`, `LevelTicksMixin`, `PistonBaseBlockMixin`, `PistonMovingBlockEntityMixin`, `PistonStructureResolverMixin`, `RedStoneWireBlockMixin` | yes | yes | yes |
 | `AxeItemAccessor` (axe stripping table) | yes | | |
 | `LivingEntityAccessor` (jump flag) | yes | | |
+| `EntityReachMixin` (a group's chest is in reach by where it really is) | 1.20.1 only | | |
+| `ServerGamePacketListenerInvoker` (vanilla's server side pick block) | | yes | yes |
 | `ProjectileMixin` (block hits in air blocks) | | | 26.3 only |
-| Client: `EntityRendererMixin`, `MinecraftMixin`, `ShadeBrightnessMixin` | yes | yes | yes |
+| Client: `BetterCombatMixin`, `ClientLevelMixin`, `EntityRendererMixin`, `MinecraftMixin`, `ShadeBrightnessMixin` | yes | yes | yes |
 | Client: `GameRendererMixin`, `LevelRendererMixin` (weather drawn through the level renderer) | yes | | |
 | Client: `LightCoordsMixin`, `WeatherMixin` | | yes | yes |
-| Client: `ClientLevelMixin` (rain splashes under solids) | | | yes |
+
+Since 0.3.0 none of Zarith's mixins is an `@Redirect`, so other mods can hook the same spots. That fixed the crash with Slabbed on Forge 1.20.1 and a conflict with Lithium. `ClientLevelMixin` moves sounds and particles from a group's block entities to where the block really is, and on 26.x also handles rain splashes under solids. `BetterCombatMixin` does nothing unless Better Combat is installed.
 
 Where weather and light rendering moved between versions, the mixin moved with it. The behaviour is the same.
 

@@ -13,6 +13,8 @@ All of Zarith's packets travel as raw bytes on one channel, `zarith:main`. `Zari
 | Fabric 1.20.1 | Fabric's play networking on the channel id. |
 | NeoForge, and Fabric from 1.21.1 | A `ZarithPayload` record holding the bytes, registered both ways. On NeoForge the registrar version is `"1"`. |
 
+Since 0.4.0 the channel is optional on every loader: the NeoForge registrar is `optional()`, and the Forge channel also accepts a side that does not have it (`ABSENT`, `ACCEPTVANILLA`). A client with Zarith can join a server without it, vanilla servers included, and the other way round. Packets go only to a side that has the channel, so with Zarith missing nothing is sent and its physics blocks are simply not there.
+
 The first byte of every packet is its type. Server and client types are numbered separately.
 
 Loader entrypoints hand `ZarithNetwork` three senders: to one player, to every player tracking an entity, and (on the client) to the server. If you port Zarith to another loader, that and calling `onServer` / `onClient` with the bytes is all the networking you need.
@@ -26,9 +28,11 @@ Loader entrypoints hand `ZarithNetwork` three senders: to one player, to every p
 | 2 | `MINE` | group id, cell id | `mineCell`: checks reach and timing, then breaks the block. |
 | 3 | `PUSH` | group id, direction x, z | `push`: the player walked into the group. |
 | 4 | `LAND` | group id, speed | `landed`: the player landed on the group. Speed capped at 30 m/s. |
-| 5 | `USE` | group id, cell id, off hand | `useOnCell`: axe or lighter on a block. |
+| 5 | `USE` | group id, cell id, off hand | `useOnCell`: an axe or lighter on a block, or the block's own use (a chest, a lever). |
 | 6 | `PUT_OUT` | group id, fire spot | `putOutFire`. |
-| 7 | `VEHICLE_INPUT` | group id, accelerate, right, handbrake, lift, gear shifts | `vehicleInput`, ignored unless the sender is the driver. |
+| 7 | `VEHICLE_INPUT` | group id, accelerate, right, handbrake, lift, gear shifts | `vehicleInput`, ignored unless the sender is the driver. `lift` is the climb/descend input aircraft use (jump and V). |
+| 8 | `ANCHOR` | group id + 1 (0 for none), local x, y, z | Where the local player stands on a group, in the group's frame. Relayed to other players (see [Riders](#riders)). |
+| 9 | `PLACE` | group id, cell id, face, hit point, off hand | `placeOnCell`: build mode placing a block against a group's block. |
 
 The server ignores any packet naming an entity more than 64 blocks from the sender, and every action rechecks the player's reach itself.
 
@@ -45,8 +49,13 @@ The server ignores any packet naming an entity more than 64 blocks from the send
 | 6 | `GROUP_STATE` | group id, cell id, block state id | When one block changes in place (stripped, scraped). |
 | 7 | `GROUP_FIRES` | group id, fire spots | When the set of fire spots changes. |
 | 8 | `GROUP_WHEELS` | group id, speed, rpm, gear, three values per wheel | Every tick a vehicle is awake. |
+| 9 | `ENTITY_ANCHOR` | entity id, group id + 1 (0 for none), local x, y, z | A rider's spot on a group, for players other than the rider. |
+| 10 | `GROUP_ADDED` | group id, x, y, z, block state id, kind | When a block joins the group (build mode). |
+| 11 | `BUILD_MODE` | on | When the player's build mode changes. |
+| 12 | `BLOCK_ENTITY` | group id, cell id, tag | A block entity's update tag (a chest's lid, a furnace lit). |
+| 13 | `BLOCK_EVENT` | group id, cell id, a, b | A block event, such as a chest opening or a piston moving. |
 
-Everything except `DRAG_MODE`, `PIN` and `UNPIN` goes to all players tracking the group.
+`DRAG_MODE`, `BUILD_MODE`, `PIN` and `UNPIN` go to one player. The rest go to all players tracking the group.
 
 ### Spawn data
 
@@ -68,6 +77,10 @@ The client never simulates a group. It plays back the poses the server sends.
 
 `renderPose(partialTick, origin, rotation)` returns the interpolated pose for a frame. On the server it interpolates between the last two ticks instead.
 
+## Riders
+
+A group's pose reaches each client on its own delay, and a rider's position on another, so a rider drawn from its own packets would sink into a rising deck or float above a falling one. Since 0.4.0 `RiderAnchors` sends each rider's spot on the group in the group's own frame instead. The local player reports where it stands (`ANCHOR`, again every 20 ticks while it stays). The server checks the spot is within 16 blocks of the player and sends it on; it sends mobs' spots itself (`ENTITY_ANCHOR`). Every other client then draws the rider at that spot on the group as that client draws it, eased over 3 frames. Riders' legs only swing when they really walk. An anchor not heard from in 60 ticks is dropped.
+
 ## Predicting breaks
 
 When the local player breaks a block on a group, the client removes it at once, plays the break sound and particles itself, and tells the server. If the server's `GROUP_REMOVED` for that block has not arrived within 30 ticks, the block comes back. The server leaves the breaking player out of its own break effects, as vanilla does.
@@ -84,6 +97,8 @@ After vanilla works out what the crosshair is on, `ZarithClient.pick` casts a ra
 If a group block or fire spot is closer than what vanilla found, it becomes the target: `mc.hitResult` is set to an entity hit on the group, and `ZarithClient.target()` holds the group, cell id, hit point and fire spot. The renderer draws the outline and crack stage on the target block.
 
 Groups the local player is holding are skipped.
+
+`ZarithClient.asBlockHit(HitResult)` is for mods that only let a tool mine when the crosshair is on a block, such as Better Combat. It turns a hit on a group block or fire spot that Zarith will take the click for into a `BlockHitResult`, and passes anything else through unchanged.
 
 ## Rendering
 
@@ -114,7 +129,8 @@ Groups cast no vanilla entity shadow. They are drawn as far away as a group 64 t
 | `PlayerMixin` | Start of the local player's tick | Carry and push out (`SolidMotion.beforeLocalPlayerTick`). |
 | `ZarithClient.tickEnd` | End of `Minecraft.tick` | Mining, `VehicleControls`, `SolidEffects` (fire smoke, rain splashes), `SolidShade`. |
 | `ZarithClient.startAttack` | Left click | Throws a held group, punches out fire, or starts mining a group block. Returns `true` to cancel vanilla's attack. |
-| `ZarithClient.startUseItem` | Right click | Drops a held group, or uses an axe or lighter on a group block. Returns `true` to cancel vanilla's use. |
+| `ZarithClient.startUseItem` | Right click | Drops a held group, uses an axe or lighter on a group block, places a block in build mode, or uses the block. Returns `true` to cancel vanilla's use. |
+| `ZarithClient.pickBlock` | Middle click | Picks a group block. Returns `true` to cancel vanilla's pick. |
 | `ZarithClient.pick` | After vanilla's pick, each frame | Places stuck arrows, finds the target. |
 
 The tick hooks do nothing while the game is paused.

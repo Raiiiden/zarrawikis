@@ -16,6 +16,8 @@ Out of the box a group:
 * thuds, kicks up dust and crushes entities it falls on,
 * holds arrows that hit it,
 * splits into separate groups when a block holding it together goes,
+* runs the block entities of its blocks (chests, furnaces, hoppers, beacons) and redstone (see [Block entities](#block-entities)),
+* connects to the world's blocks while it rests square with the world (see [World bridge](#world-bridge)),
 * saves and loads, and syncs to clients.
 
 [World interaction](world-interaction.md) and [Destruction](destruction.md) cover those behaviours in detail. This page covers the data structures and how to make and customise groups.
@@ -88,6 +90,8 @@ for (int id = grid.firstLive(); id >= 0; id = grid.nextLive(id)) {
 | `mergedBoxes(filter, density)` | Live, weighing blocks merged into as few boxes as possible, only joining blocks of the same kind and density. |
 | `components()`, `components(cracks)` | Connected parts (below). |
 | `subset(ids)` | A new grid of these blocks at the same positions. |
+| `setData(id, tag)`, `data(id)`, `hasData()` | Extra data for one block: a tag with a string `id` naming what handles it. `null` takes it away. See [Block data](#block-data). |
+| `setBlockEntity(id, tag)`, `blockEntity(id)`, `hasBlockEntities()` | The saved block entity of a block, as a tag. Set it before the group spawns; on a live group the running block entities are in `blockEntities()`. |
 | `write(buf)`, `read(buf)`, `save()`, `load(tag, level)` | Network and NBT. |
 
 ### Connectivity
@@ -310,6 +314,61 @@ Several hooks can remove the group (by burning, breaking or splitting it). Code 
 | `debrisLifetimeTicks` | 1200 | Ticks debris rests before crumbling. |
 | `impactBreakSpeed` | 7.0 | m/s above which load bearing groups break where they hit. |
 | `maxStructureBlocks` | 60000 | Groups with more solid blocks skip structural checks. |
+
+## Block entities
+
+Since 0.4.0 blocks with block entities can be part of a group, and they keep working while it moves. `physicify`, `assemble` and build mode take them, along with what they hold.
+
+Each group is also given a made-up 4096 by 4096 block square past the world border (from x = 31,000,000), and each of its blocks stands at a made-up position in it (`HostedBlocks`). Nothing is stored there. The level's chunk lookups for those positions answer from the group (`HostedChunk`), so vanilla code for chests, furnaces, hoppers, pistons and the like runs unchanged. Sounds, particles and dropped items at a made-up position are moved to where the block really is.
+
+| What | How it behaves on a group |
+|---|---|
+| Chests, barrels, shulker boxes | Keep their items. Chests open and close with the lid animating. Broken off, they drop as themselves with their contents. |
+| Furnaces | Smelt and light up. |
+| Levers, buttons, doors | Flip as in the world, with vanilla's wait between clicks. |
+| Redstone | Levers power dust, repeaters and lamps. Pistons push and pull blocks along the group. A comparator reads a chest on the same group. |
+| Hoppers | Work across the group's edge: a group hopper fills and empties world chests beside it and picks up items, a world hopper drains a group chest, and a hopper on one group fills a chest on another. |
+| Beacons | Light up over their pyramid and give their effect to those nearby. |
+| TNT | Lights with flint and steel, a fire charge or redstone. The lit TNT drops out where the block was. |
+
+`BlockGroupEntity.blockEntities()` returns the group's `CellBlockEntities`: `get(cell)` and `at(madeUpPos)` find a running block entity, `pos(cell)` gives a block's made-up position, and `forEach` visits them all. They tick with the group on the server and on clients. They go back into the grid as tags (`BlockGrid.setBlockEntity`) when the group saves or splits, so a piece that breaks off takes its chests' contents with it. `HostedBlocks.isHosted(pos)` tells whether a position is a made-up one.
+
+## Block data
+
+A block in a group can carry a tag of its own with `BlockGrid.setData(id, tag)`. The tag must have a string `id`, which names the handler. It goes with the block through removal, packets, saving and splits. Kerf uses it for the notches cut in a felled tree's logs.
+
+Two registries act on blocks with data:
+
+```java
+// Common: collision and mass. An empty shape falls back to the state's own.
+CellShapes.register("mymod:notched", (state, data) -> Shapes.box(0, 0, 0, 1, data.getFloat("height"), 1));
+
+// Client only: how it is drawn. Return false to draw the state's own model.
+CellModels.register("mymod:notched", (state, data, around, shaped, pos, out) -> {
+    for (BakedQuad quad : myQuads(state, data)) out.quad(quad, 1f, 1f, 1f, false);
+    return true;
+});
+```
+
+| Registry | Method | Notes |
+|---|---|---|
+| `com.raiiiden.zarith.api.CellShapes` | `Shape.shape(BlockState, CompoundTag)` returns a `VoxelShape` | In the block's own 0..1 space, used on both sides for collision and for the block's mass. Up to 48 boxes. |
+| `com.raiiiden.zarith.client.CellModels` | `Model.build(state, data, around, shaped, pos, Sink)` returns `boolean` | `around` holds the group's blocks by grid position, `pos` is this block's, and `shaped` says which neighbours are drawn by a `Model` too, so do not hide faces behind them. Send quads with `Sink.quad(BakedQuad, r, g, b, anyAngle)`. A quad that is not on one of the block's faces (a slope) should pass `anyAngle` true so it is drawn from every side; make it unshaded (`BakedQuad.isShade` false) and put its shade in the tint. |
+
+Register both during mod setup. The signatures are the same on every Minecraft version.
+
+## World bridge
+
+A group at rest that lines up with the world's grid joins the world as if they were one build (`WorldBridge`, server only). It lines up when it is still and within about 10° of level and about 10° of a whole quarter-turn. Each of its blocks then stands for the world block its middle is in, so a group a few degrees off, or a long one whose far end drifts across a row, still meets the world block by block.
+
+While lined up:
+
+* Redstone crosses the edge both ways. A lever on the group lights a world lamp, a world redstone block powers a group lamp, and world dust beside the group takes its power. World repeaters and comparators take side input from the group, and a world comparator reads a group chest or hopper.
+* Blocks on either side get neighbour and shape updates from the other.
+* Pistons push across: a group piston pushes world blocks along the world, and a world piston pushes group blocks along the group.
+* Two lined-up groups side by side connect the same way, even with a small gap and each turned a little.
+
+`snap()` returns the group's `WorldBridge.Snap`, or null when it is not lined up. Once its corners move more than a little (0.15 blocks), the group is apart again until it settles for 10 ticks.
 
 ## Removing blocks and splitting
 

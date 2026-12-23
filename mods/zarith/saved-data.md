@@ -46,6 +46,8 @@ Only live blocks are written. Removed blocks are gone after a reload, so block i
 | `Masks` | long array | 24 longs per brick, in the same order: 8 for where its live blocks are, 8 for which are solid, 8 for which weigh. Each long is one 8 by 8 layer. |
 | `States` | int array | A palette index per live block, walking bricks in order, then layers bottom to top, then bits low to high. |
 | `Cut` | long array | Grid positions of removed solid blocks that can still break a diagonal bond. |
+| `Data` | list of compounds | Only when some block has [block data](block-groups.md#block-data): each entry has `At` (int array x, y, z) and `Data` (the tag). |
+| `BlockEntities` | list of compounds | Only when some block has a block entity: each entry has `At` (int array x, y, z) and `Entity` (the block entity saved with full metadata). |
 
 Inside a brick, a block's bit is `x + 8 × z` within the layer `y`, with x, y and z counted inside the brick (0 to 7). A block is `SOLID` if its solid bit is set, `SOFT` if only its mass bit is set, and `LOOSE` otherwise.
 

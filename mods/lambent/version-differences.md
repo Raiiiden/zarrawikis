@@ -16,7 +16,12 @@ some versions have.
 | Names | SRG, with a refmap | Mojang | Mojang (the game ships unobfuscated) | Mojang | Mojang |
 | Graphics | OpenGL | OpenGL | OpenGL | OpenGL only (no lights on Vulkan) | OpenGL only (no lights on Vulkan) |
 | Depth | 0 near, 1 far | 0 near, 1 far | 0 near, 1 far | Reversed: 1 near, 0 far | Reversed |
-| `LambentClient.program`, `texture` | Yes | Yes | No | No | No |
+| Settings | `lambent-client.toml`, in game | `lambent-client.toml`, in game | `.properties` file | `.properties` file | `.properties` file |
+| Surface colors (`albedo`) | Caught by patching the terrain and entity shaders | As 1.20.1 | Patched as GL compiles them | Patched as GL compiles them | Patched in the pipeline compiler |
+| `ShadowCaster` | Draws | Draws | Submits | Submits | Submits |
+
+Since 0.5.0 the rest of the API is on every version: `BeforeLights`, `albedo()`, `ShadowCaster`,
+`LambentClient.program` and `texture`, tube point lights, the hand's lights, and per-lamp shadows.
 
 Every version checks for Iris (or Oculus on 1.20.1) by reflection, so a shader pack works wherever
 one of them is installed.
@@ -43,8 +48,14 @@ draws its lights with GL calls of its own, but:
   texture's own filtering, so before drawing, Lambent unbinds them from the units it uses.
 * The shadow atlas is a texture made through Minecraft's `GpuDevice`, so Minecraft's own entity and
   feature renderers can draw entities into it.
-* `LambentClient.program` and `LambentClient.texture` are gone. Draw after the lights through
-  Minecraft's API, or with your own GL calls through `GlStateManager`.
+* `LambentClient.program` and `LambentClient.texture` take an `Identifier`. You can also draw after
+  the lights through Minecraft's API, or with your own GL calls through `GlStateManager`.
+* `ShadowCaster.submit(PoseStack, SubmitNodeCollector, CameraRenderState, Vec3 eye, float partialTick,
+  Predicate<AABB> inBeam)` submits into the same submits as the entities in the lamp's beams, instead
+  of drawing.
+* The surfaces' colors for `albedo()` are caught by patching vanilla's terrain and entity shaders as
+  GL compiles them. On Vulkan, and under a shader pack, there are none.
+* Settings are still read from `config/lambent-client.properties`. Restart the game after changing it.
 
 ## 26.2
 
@@ -74,6 +85,10 @@ draws its lights with GL calls of its own, but:
   the level render state.
 * Feature renderers draw into a render pass their caller opens. Lambent opens its own pass over the
   shadow atlas for the entities in each beam, with a scissor round the beam's tile.
+* The surfaces' colors for `albedo()` are caught in the pipeline compiler. A pipeline that will not
+  build patched is built again without the patch.
+* The hand's lights are skipped while post effects are on, since the hand then draws with a depth of
+  its own.
 * Fabulous is now order-independent transparency, composited over the main target. The opaque world's
   and entities' depth stays on the main target, so the 26.2 depth copy is gone. Translucent blocks
   write no depth under Fabulous, so a lamp shining on water lights what is under the water, not its

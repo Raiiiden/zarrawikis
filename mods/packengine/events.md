@@ -87,6 +87,7 @@ system. If the item was used on air or a block, events aimed at `interacted` are
 | `absorption` | `amount=0`, `mode=add` | `add` to or `set` absorption half-hearts. |
 | `command` | `command`, `permission=2` | Runs a command with the target as `@s`. |
 | `sound` | `sound`, `volume=1`, `pitch=1` | Plays a pack, vanilla or modded sound at the target. |
+| `hitbox` | `damage=0`, `size`, `bone`, `sweep=0`, `duration=1`, `follow_bone`, `on_hit`, `on_miss` and more | A melee hit in front of the player, or along an animated bone. See [Weapons](weapons.md#the-hitbox-action). |
 | `legendarysurvivaloverhaul:thirst` | `hydration=0`, `saturation=0` | See [Legendary Survival Overhaul](lso.md#thirst). |
 | `legendarysurvivaloverhaul:body_heal` | `parts`, `amount` | See [Legendary Survival Overhaul](lso.md#limb-healing). |
 

@@ -4,10 +4,16 @@
 {: .back}
 
 Lambent's tests run inside a real game client, because what they check is what ends up on screen.
-Every jar includes the self-test, but it does nothing unless the game is started with
-`-Dlambent.selftest=true`.
+
+Since 0.5.0 the self-test is not part of the mod, so it is in no jar. It is kept in the repository's
+`selftest/` folder, one copy per version (1.20.1, 26.1.2, 26.2 and 26.3; 1.21.1 starts from the
+1.20.1 copy). `selftest/README.md` says how to put it back for a test run: copy `SelfTest.java` and
+`Platform.java` into `client/selftest/`, add the hand hooks to `LightRenderer`, and register it in the
+loader entry point. Take it out again before building a release.
 
 ## Running it
+
+Once it is back in place:
 
 ```
 gradlew :1.20.1:forge:runClient    -Plambent.selftest
@@ -33,7 +39,7 @@ against the same spots with no lights.
 | `baseline` | Lights are not broken, and the frame time with nothing lit. |
 | `pair`, `point`, `glow`, `lens` | Each kind of light brightens the pixels it should. |
 | `spot-shadow`, `point-shadow` | The floor in the light comes up. The floor behind the pillar stays dark. |
-| `limits-*` | Each kind takes exactly its room per frame (`Lights.MAX_*`) and refuses the next one. |
+| `limits-*` | A fixed number of each kind of light is handed over, and all of them are taken. |
 | `fade` | `frame.fade` eases a light in without ever dimming it. |
 | `failing-source` | A source that throws is switched off, and the other sources keep lighting. |
 | `clear-cache` | After the resource reload path (`LightRenderer.clearCache`), shadows build again. |
@@ -50,7 +56,8 @@ shadow cases need the floor behind the pillar to stay below a fraction of what t
 
 ## Last results
 
-Run on an RTX 2060 at 854×480. The times are whole frames (the time from one frame to the next, in
+These are from before 0.5.0, when the self-test still checked fixed limits. Run on an RTX 2060 at
+854×480. The times are whole frames (the time from one frame to the next, in
 the small test world), so the difference between the two columns is roughly what the lights cost.
 
 | Version | Result | Frame, nothing lit | Frame, every kind lit |
