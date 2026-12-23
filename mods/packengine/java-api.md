@@ -153,7 +153,7 @@ are read.
 | Method | What it does |
 |---|---|
 | `registerExtension("mymod", reader)` | An armor file may have a `"mymod": { ... }` block. Your reader parses it, and you get it back with `definition.extension("mymod", Type.class)`. Fields nobody reads are logged as warnings, so typos show up. |
-| `registerSection("my_folder", reader)` | A pack may have extra folders next to `items/` and `armor/`, and your reader gets every `.json` file in them. Sections are read **before** items and armor, so those can refer to data a section defines. Fracture Point's plate tiers work this way. |
+| `registerSection("my_folder", reader)` | A pack may have extra folders next to `items/` and `armor/`, and your reader gets every `.json` file in them. Sections are read **before** items and armor, so those can refer to data a section defines. [Fracture Point's plate tiers](fracture-point.md#plate-tier) work this way. |
 | `registerPackExtension("mymod", reader)` | A block of your own in `pack.json`, read **after** the pack's items and armor. |
 | `addBehavior(behavior)` | Gameplay for pack armor without owning the item class: right-click use, clicking items onto the piece, tooltip lines and tooltip images. |
 

@@ -43,6 +43,7 @@ That works on Forge 1.20.1 and on NeoForge 1.21.1, 26.1.2 and 26.2. Curios has n
 * [Weapons](packengine/weapons.md): left-click attacks and hitboxes sized from the model.
 * [Legendary Survival Overhaul](packengine/lso.md): the optional thirst and limb healing actions.
 * [Armor](packengine/armor.md): wearable pieces from the `armor/` folder, their models and Curios slots.
+* [Fracture Point packs](packengine/fracture-point.md): plate carriers, plates, patches and goggles, with a pack to download.
 * [Java API](packengine/java-api.md): custom actions, extra pack folders, addon-triggered animations, rig clips, drawing at a bone, armor hooks.
 * [Full example and limits](packengine/example-and-limits.md): a pack to download, one item using most features, and what gets validated.
 

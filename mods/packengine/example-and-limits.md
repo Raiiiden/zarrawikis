@@ -23,6 +23,8 @@ It shows:
 * a flat inventory icon (`icon`)
 * a name and tooltip from `lang/en_us.json`
 
+For a pack that uses Fracture Point, see [Fracture Point packs](fracture-point.md).
+
 ## Full example
 
 ```json
